@@ -1,10 +1,17 @@
 // Service Worker для повної автономної (offline) роботи UNO Score Tracker
-const CACHE_NAME = 'uno-tracker-v7';
+const CACHE_NAME = 'uno-tracker-v8';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
   './style.css',
   './app.js',
+  './js/core.js',
+  './js/players.js',
+  './js/game.js',
+  './js/rounds.js',
+  './js/game-end.js',
+  './js/export.js',
+  './js/storage.js',
   './manifest.json',
   './icon.svg'
 ];

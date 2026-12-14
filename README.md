@@ -54,7 +54,7 @@
 ### Варіант 1: GitHub Pages (Найпопулярніший)
 
 1. Створіть безкоштовний репозиторій на [GitHub](https://github.com).
-2. Завантажте туди всі файли з цієї папки (`index.html`, `style.css`, `app.js`, `manifest.json`, `icon.svg`, `sw.js`).
+2. Завантажте туди всі файли з цієї папки (`index.html`, `style.css`, `app.js`, `js/*.js`, `manifest.json`, `icon.svg`, `sw.js`).
 3. Перейдіть у **Settings** -> **Pages** -> виберіть гілку `main` -> збережіть.
 4. Отримайте постійне посилання типу `https://ваш-нік.github.io/uno-count/` і надішліть його друзям!
 
