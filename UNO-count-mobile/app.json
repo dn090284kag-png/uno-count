@@ -1,0 +1,30 @@
+{
+  "expo": {
+    "name": "Roundkeeper Scoreboard",
+    "slug": "roundkeeper-scoreboard",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.roundkeeper.scoreboard"
+    },
+    "android": {
+      "package": "com.roundkeeper.scoreboard",
+      "softwareKeyboardLayoutMode": "resize",
+      "adaptiveIcon": {
+        "backgroundColor": "#111b27",
+        "foregroundImage": "./assets/android-icon-foreground.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-sharing",
+      "expo-localization"
+    ]
+  }
+}
