@@ -36,6 +36,7 @@ let appState = {
   // Налаштування гри
   mode: 'penalty', // 'penalty' або 'classic'
   targetScore: 500,
+  startingTargetScore: 500,
   players: [], // [{ id, name, color, icon }]
   rounds: [],  // [{ id, roundNum, winnerId, scores: { playerId: number }, timestamp }]
   status: 'setup', // 'setup', 'playing', 'gameover'

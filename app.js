@@ -95,6 +95,7 @@ function setupEventListeners() {
       btn.classList.add('active');
       const val = parseInt(btn.dataset.target, 10);
       appState.targetScore = val;
+      appState.startingTargetScore = val;
       document.getElementById('customTargetScore').value = '';
     });
   });
@@ -104,7 +105,18 @@ function setupEventListeners() {
     if (!isNaN(val) && val > 0) {
       document.querySelectorAll('.btn-preset').forEach(b => b.classList.remove('active'));
       appState.targetScore = val;
+      appState.startingTargetScore = val;
     }
+  });
+
+  const extensionInput = document.getElementById('limitExtensionAmount');
+  extensionInput.addEventListener('input', () => {
+    const amount = Number(extensionInput.value);
+    const isValid = Number.isSafeInteger(amount) && amount > 0 &&
+      Number.isSafeInteger(appState.targetScore + amount);
+    document.getElementById('btnExtendLimit').disabled = !isValid;
+    document.getElementById('newTargetScorePreview').textContent =
+      isValid ? appState.targetScore + amount : '—';
   });
 
   // Зміна режиму гри
@@ -153,11 +165,18 @@ function setupEventListeners() {
     }
   });
 
-  // Вибір при перевищенні ліміту: продовжити (+200)
+  // Вибір при перевищенні ліміту: продовжити на введену кількість балів
   document.getElementById('btnExtendLimit').addEventListener('click', () => {
+    const extensionAmount = Number(extensionInput.value);
+    if (!Number.isSafeInteger(extensionAmount) || extensionAmount <= 0 ||
+      !Number.isSafeInteger(appState.targetScore + extensionAmount)) {
+      extensionInput.focus();
+      return;
+    }
+
     closeModal('limitExceededModal');
     const oldLimit = appState.targetScore;
-    appState.targetScore += 200;
+    appState.targetScore += extensionAmount;
     saveGameState();
     renderGameUI();
     showToast(`🚀 Ліміт гри збільшено з ${oldLimit} до ${appState.targetScore} б.! Граємо далі!`);
@@ -226,6 +245,17 @@ function setupEventListeners() {
       showToast('Історію очищено');
     }
   });
+}
+
+function syncTargetScoreSetup() {
+  const targetScore = appState.startingTargetScore || 500;
+  const matchingPreset = [...document.querySelectorAll('.btn-preset')]
+    .find(button => Number(button.dataset.target) === targetScore);
+
+  document.querySelectorAll('.btn-preset').forEach(button => {
+    button.classList.toggle('active', button === matchingPreset);
+  });
+  document.getElementById('customTargetScore').value = matchingPreset ? '' : targetScore;
 }
 
 // ==========================================================================

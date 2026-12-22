@@ -24,6 +24,10 @@ function loadSavedGameState() {
       const parsed = JSON.parse(saved);
       if (parsed && parsed.players && parsed.players.length > 0) {
         appState = parsed;
+        appState.startingTargetScore = Number.isSafeInteger(parsed.startingTargetScore) &&
+          parsed.startingTargetScore > 0
+          ? parsed.startingTargetScore
+          : parsed.status === 'setup' ? parsed.targetScore || 500 : 500;
         appState.screenScrollPositions = appState.screenScrollPositions || {};
         appState.screenScrollY = appState.screenScrollY || 0;
         if (appState.roundModalState) {
@@ -53,6 +57,7 @@ function loadSavedGameState() {
 
   // За замовчуванням показуємо Setup
   showScreen('setupScreen');
+  syncTargetScoreSetup();
   renderPlayersList();
   updateStartGameButton();
   updateColorPickerUI();

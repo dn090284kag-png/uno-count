@@ -367,7 +367,7 @@
       </div>
     </div>
 
-    <!-- МОДАЛЬНЕ ВІКНО: Перевищення ліміту (Вибір: +200 чи Завершення) -->
+    <!-- МОДАЛЬНЕ ВІКНО: Перевищення ліміту -->
     <div id="limitExceededModal" class="modal-backdrop">
       <div class="modal-dialog modal-limit-exceeded">
         <div class="modal-header limit-exceeded-header">
@@ -383,16 +383,21 @@
           </h4>
           <p class="exceeded-subtext">
             Поточний ліміт був: <strong id="exceededCurrentLimit">500</strong> б.<br>
-            Ви можете продовжити партію (новий ліміт стане <strong>+200</strong>) або підбити фінальні підсумки прямо
-            зараз.
+            Вкажіть, на скільки балів збільшити ліміт, або підбийте фінальні підсумки прямо зараз.
           </p>
 
+          <div class="form-group">
+            <label class="form-label" for="limitExtensionAmount">Додати балів до ліміту:</label>
+            <input type="number" id="limitExtensionAmount" class="input-field" min="1" step="1"
+              inputmode="numeric" placeholder="Наприклад, 200">
+          </div>
+
           <div class="exceeded-choices-box">
-            <button type="button" id="btnExtendLimit" class="btn btn-large btn-uno-green btn-extend-choice">
+            <button type="button" id="btnExtendLimit" class="btn btn-large btn-uno-green btn-extend-choice" disabled>
               <span class="btn-icon">🚀</span>
               <div class="btn-extend-text">
-                <strong>Продовжити гру (+200 до ліміту)</strong>
-                <span class="btn-extend-sub">Новий ліміт гри стане: <span id="newTargetScorePreview">700</span>
+                <strong>Продовжити гру</strong>
+                <span class="btn-extend-sub">Новий ліміт гри стане: <span id="newTargetScorePreview">—</span>
                   б.</span>
               </div>
             </button>
@@ -543,10 +548,10 @@
             </p>
           </div>
           <div class="rules-variant">
-            <h5>🚀 Перевищення ліміту та продовження гри (+200):</h5>
+            <h5>🚀 Перевищення ліміту та продовження гри:</h5>
             <p>
               Якщо хтось набрав більше ліміту (наприклад, 501+ балів), з'являється плашка вибору:
-              ви можете <strong>продовжити партію (ліміт збільшиться на +200 балів)</strong> або завершити гру та
+              ви можете ввести, на скільки балів збільшити ліміт, або завершити гру та
               підбити фінальні результати.
               Також ви в будь-який момент можете завершити партію достроково кнопкою <strong>«🏁 Завершити гру»</strong>
               у верхній панелі.

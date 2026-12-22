@@ -75,10 +75,20 @@ export default function App() {
               return { ...player, color };
             },
           );
+          const storedStartingTargetScore = stored.startingTargetScore;
+          const startingTargetScore =
+            typeof storedStartingTargetScore === 'number' &&
+            Number.isSafeInteger(storedStartingTargetScore) &&
+            storedStartingTargetScore > 0
+              ? storedStartingTargetScore
+              : stored.screen === 'setup'
+                ? stored.targetScore ?? initialState.targetScore
+                : initialState.targetScore;
           setGame({
             ...initialState,
             ...stored,
             players,
+            startingTargetScore,
             status: stored.status ?? 'playing',
             winnerId: stored.winnerId ?? null,
           });
@@ -188,6 +198,7 @@ export default function App() {
     setGame((current) => ({
       ...current,
       screen: 'game',
+      targetScore: current.startingTargetScore,
       rounds: [],
       status: 'playing',
       winnerId: null,
@@ -270,10 +281,19 @@ export default function App() {
     return true;
   };
 
-  const continueAfterLimit = () => {
+  const continueAfterLimit = (extensionAmount: number) => {
+    const targetScore = game.targetScore + extensionAmount;
+    if (
+      !Number.isSafeInteger(extensionAmount) ||
+      extensionAmount <= 0 ||
+      !Number.isSafeInteger(targetScore)
+    ) {
+      return;
+    }
+
     const nextGame: GameState = {
       ...game,
-      targetScore: game.targetScore + 200,
+      targetScore,
       status: 'playing',
     };
     if (getStats(nextGame).some((player) => player.total > nextGame.targetScore)) {
@@ -310,6 +330,7 @@ export default function App() {
           setGame((current) => ({
             ...current,
             screen: 'setup',
+            targetScore: current.startingTargetScore,
             rounds: [],
             status: 'playing',
             winnerId: null,
@@ -346,7 +367,11 @@ export default function App() {
               setGame((current) => ({ ...current, mode }))
             }
             onTargetScoreChange={(targetScore) =>
-              setGame((current) => ({ ...current, targetScore }))
+              setGame((current) => ({
+                ...current,
+                targetScore,
+                startingTargetScore: targetScore,
+              }))
             }
             onAddPlayer={addPlayer}
             onRemovePlayer={removePlayer}

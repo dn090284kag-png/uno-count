@@ -37,7 +37,7 @@ type GameScreenProps = {
     roundScores: Record<string, number>,
     editingRoundId: string | null,
   ) => boolean;
-  onContinueAfterLimit: () => void;
+  onContinueAfterLimit: (extensionAmount: number) => void;
   onFinishAfterLimit: () => void;
   onDismissBurn: () => void;
 };
@@ -62,6 +62,7 @@ export default function GameScreen({
   const [editingRoundId, setEditingRoundId] = useState<string | null>(null);
   const [dismissedFinishedKey, setDismissedFinishedKey] = useState<string | null>(null);
   const [dismissedOverLimitKey, setDismissedOverLimitKey] = useState<string | null>(null);
+  const [extensionInput, setExtensionInput] = useState({ historyKey: '', value: '' });
   const [keyboardVisible, setKeyboardVisible] = useState(false);
   const [focusedScorePlayerId, setFocusedScorePlayerId] = useState<string | null>(null);
   const scoreInputRefs = useRef<Record<string, ComponentRef<typeof TextInput> | null>>({});
@@ -70,6 +71,12 @@ export default function GameScreen({
   const ranked = getStats(game);
   const roundBurns = getRoundBurns(game);
   const historyKey = `${game.winnerId}:${game.rounds.map((round) => round.id).join(',')}`;
+  const extensionAmount = extensionInput.historyKey === historyKey ? extensionInput.value : '';
+  const extensionValue = Number(extensionAmount);
+  const isExtensionAmountValid =
+    Number.isSafeInteger(extensionValue) &&
+    extensionValue > 0 &&
+    Number.isSafeInteger(game.targetScore + extensionValue);
 
   useEffect(() => {
     const showSubscription = Keyboard.addListener('keyboardDidShow', () => {
@@ -518,8 +525,25 @@ export default function GameScreen({
             <Text style={styles.endModalText}>
               {t('limitExceededMessage', { score: game.targetScore })}
             </Text>
-            <TouchableOpacity style={styles.continueButton} onPress={onContinueAfterLimit}>
-              <Text style={styles.modalSaveText}>{t('continue200')}</Text>
+            <TextInput
+              accessibilityLabel={t('extensionAmount')}
+              style={[styles.scoreInput, { marginTop: 12 }]}
+              value={extensionAmount}
+              onChangeText={(value) => setExtensionInput({ historyKey, value })}
+              placeholder={t('extensionAmount')}
+              keyboardType="numeric"
+            />
+            <TouchableOpacity
+              style={[
+                styles.continueButton,
+                !isExtensionAmountValid && styles.secondaryDisabled,
+              ]}
+              onPress={() => onContinueAfterLimit(extensionValue)}
+              disabled={!isExtensionAmountValid}
+            >
+              <Text style={styles.modalSaveText}>
+                {t('continueGame', { points: extensionAmount || '—' })}
+              </Text>
             </TouchableOpacity>
             <TouchableOpacity style={styles.finishButton} onPress={onFinishAfterLimit}>
               <Text style={styles.modalCancelText}>{t('finishGame')}</Text>

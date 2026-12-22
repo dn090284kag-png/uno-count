@@ -25,6 +25,7 @@ export type GameState = {
   screen: Screen;
   mode: Mode;
   targetScore: number;
+  startingTargetScore: number;
   players: Player[];
   rounds: Round[];
   status: GameStatus;
@@ -93,6 +94,7 @@ export const initialState: GameState = {
   screen: 'setup',
   mode: 'penalty',
   targetScore: 500,
+  startingTargetScore: 500,
   players: [],
   rounds: [],
   status: 'playing',

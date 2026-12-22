@@ -1,4 +1,5 @@
 function startGame() {
+  appState.targetScore = appState.startingTargetScore || 500;
   appState.status = 'playing';
   appState.rounds = [];
   appState.winnerId = null;
@@ -11,6 +12,7 @@ function startGame() {
 }
 
 function resetToSetup(keepPlayers = false) {
+  appState.targetScore = appState.startingTargetScore || 500;
   appState.status = 'setup';
   appState.rounds = [];
   appState.winnerId = null;
@@ -20,6 +22,7 @@ function resetToSetup(keepPlayers = false) {
 
   saveGameState();
   showScreen('setupScreen');
+  syncTargetScoreSetup();
   renderPlayersList();
   updateStartGameButton();
 }

@@ -29,7 +29,9 @@ function promptLimitExceeded(overLimitPlayers, ranked) {
   document.getElementById('exceededPlayerMessage').innerHTML =
     `Гравець ${names} перевищив(ла) ліміт гри!`;
   document.getElementById('exceededCurrentLimit').textContent = appState.targetScore;
-  document.getElementById('newTargetScorePreview').textContent = appState.targetScore + 200;
+  document.getElementById('limitExtensionAmount').value = '';
+  document.getElementById('newTargetScorePreview').textContent = '—';
+  document.getElementById('btnExtendLimit').disabled = true;
 
   openModal('limitExceededModal');
 }
