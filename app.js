@@ -112,11 +112,13 @@ function setupEventListeners() {
   const extensionInput = document.getElementById('limitExtensionAmount');
   extensionInput.addEventListener('input', () => {
     const amount = Number(extensionInput.value);
+    const currentTarget = Number(appState.targetScore);
+    const newTarget = currentTarget + amount;
     const isValid = Number.isSafeInteger(amount) && amount > 0 &&
-      Number.isSafeInteger(appState.targetScore + amount);
+      Number.isSafeInteger(currentTarget) && Number.isSafeInteger(newTarget);
     document.getElementById('btnExtendLimit').disabled = !isValid;
     document.getElementById('newTargetScorePreview').textContent =
-      isValid ? appState.targetScore + amount : '—';
+      isValid ? newTarget : '—';
   });
 
   // Зміна режиму гри
@@ -168,15 +170,17 @@ function setupEventListeners() {
   // Вибір при перевищенні ліміту: продовжити на введену кількість балів
   document.getElementById('btnExtendLimit').addEventListener('click', () => {
     const extensionAmount = Number(extensionInput.value);
+    const currentTarget = Number(appState.targetScore);
+    const newTarget = currentTarget + extensionAmount;
     if (!Number.isSafeInteger(extensionAmount) || extensionAmount <= 0 ||
-      !Number.isSafeInteger(appState.targetScore + extensionAmount)) {
+      !Number.isSafeInteger(currentTarget) || !Number.isSafeInteger(newTarget)) {
       extensionInput.focus();
       return;
     }
 
     closeModal('limitExceededModal');
-    const oldLimit = appState.targetScore;
-    appState.targetScore += extensionAmount;
+    const oldLimit = currentTarget;
+    appState.targetScore = newTarget;
     saveGameState();
     renderGameUI();
     showToast(`🚀 Ліміт гри збільшено з ${oldLimit} до ${appState.targetScore} б.! Граємо далі!`);
